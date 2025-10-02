@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GRUPO 5</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --card-height: 380px;
+      --card-width: calc(var(--card-height) / 1.5);
+      --color-primary: #f64040;
+      --color-secondary: #e9eff1;
+      --color-accent: #e74c3c;
+      --color-light: #1c032a;
+      --color-dark: #252432;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background-color: #f8f9fa;
+      color: #333;
+      line-height: 1.6;
+    }
+    
+    /* Navbar Responsive */
+    .navbar {
+      background-color: var(--color-primary);
+      overflow: hidden;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 5%;
+      box-shadow: 0 2px 10px rgba(20, 19, 19, 0.2);
+    }
+    
+    .logo {
+      color: rgb(23, 1, 1);
+      font-size: 1.8rem;
+      font-weight: bold;
+      padding: 15px 0;
+    }
+    
+    .logo span {
+      color: var(--color-secondary);
+    }
+    
+    .nav-links {
+      display: flex;
+    }
+    
+    .navbar a {
+      color: rgb(14, 0, 0);
+      text-align: center;
+      padding: 20px 22px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: background-color 0.3s;
+    }
+    
+    .navbar a:hover, .navbar a.active {
+      background-color: var(--color-secondary);
+    }
+    
+    .navbar .icon {
+      display: none;
+      color: rgb(154, 61, 61);
+      font-size: 1.5rem;
+      padding: 14px 16px;
+      cursor: pointer;
+    }
+    
+    /* Secciones de contenido */
+    .section {
+      display: none;
+      padding: 60px 5%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .section.active {
+      display: block;
+      animation: fadeIn 0.5s;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+      color: var(--color-primary);
+      font-size: 2.5rem;
+      position: relative;
+      padding-bottom: 15px;
+    }
+    
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      background-color: var(--color-secondary);
+    }
+    
+    
+
+    
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+    
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 800px;
+      margin: 0 auto 30px;
+    }
+    
+    .btn {
+      display: inline-block;
+      background-color: var(--color-secondary);
+      color: rgb(0, 5, 7);
+      padding: 12px 30px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+    
+    .btn:hover {
+      background-color: #f3ba5e;
+    }
+    
+    /* Cards 3D */
+    .cards-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px;
+      margin-top: 40px;
+    }
+    
+    .card {
+      width: var(--card-width);
+      height: var(--card-height);
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      padding: 0 20px;
+      perspective: 2500px;
+      margin: 20px;
+      cursor: pointer;
+    }
+    
+    .cover-image {
+     max-width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain; /* mantiene la relación de aspecto */
+  border-radius: 10px; /* opcional, si quieres bordes redondeados */
+    }
+    .cover-image,
+.title {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain; /* mantiene la relación de aspecto */
+  border-radius: 10px; /* opcional, si quieres bordes redondeados */
+}
+    
+    .wrapper {
+      transition: all 0.5s;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    }
+    
+    .wrapper::before,
+    .wrapper::after {
+      content: "";
+      opacity: 0;
+      width: 100%;
+      height: 80px;
+      transition: all 0.5s;
+      position: absolute;
+      left: 0;
+    }
+    
+    .wrapper::before {
+      top: 0;
+      height: 100%;
+      background-image: linear-gradient(
+        to top,
+        transparent 46%,
+        rgba(12, 13, 19, 0.3) 68%,
+        rgba(12, 13, 19) 97%
+      );
+    }
+    
+    .wrapper::after {
+      bottom: 0;
+      opacity: 0;
+      background-image: linear-gradient(
+        to bottom,
+        transparent 46%,
+        rgba(12, 13, 19, 0.3) 68%,
+        rgba(12, 13, 19) 97%
+      );
+    }
+    
+    .card:hover .wrapper {
+      transform: perspective(900px) translateY(-5%) rotateX(25deg) translateZ(0);
+      box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.5);
+    }
+    
+    .card:hover .wrapper::before,
+    .wrapper::after {
+      opacity: 1;
+    }
+    
+    .card:hover .wrapper::after {
+      height: 120px;
+    }
+    
+    .title {
+      width: 100%;
+      transition: transform 0.5s;
+    }
+    
+    .card:hover .title {
+      transform: translate3d(0%, -50px, 100px);
+    }
+    
+    .character {
+      width: 100%;
+      opacity: 0;
+      transition: all 0.5s;
+      position: absolute;
+      z-index: -1;
+    }
+    
+    .card:hover .character {
+      opacity: 1;
+      transform: translate3d(0%, -30%, 100px);
+    }
+    
+    /* About Section */
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    
+    .about-text h3 {
+      color: var(--color-primary);
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+    }
+    
+    .about-text p {
+      margin-bottom: 15px;
+    }
+    
+    .about-image {
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+    
+    .about-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    
+    /* Contact Section */
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+    
+    .contact-info {
+      background-color: var(--color-primary);
+      color: rgb(1, 11, 15);
+      padding: 30px;
+      border-radius: 10px;
+    }
+    
+    .contact-info h3 {
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+    }
+    
+    .contact-info p {
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+    }
+    
+    .contact-info i {
+      margin-right: 10px;
+      color: var(--color-secondary);
+    }
+    
+    .contact-form {
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .contact-form h3 {
+      margin-bottom: 20px;
+      color: var(--color-primary);
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+    
+    .form-group input, 
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+    
+    .form-group textarea {
+      min-height: 120px;
+    }
+    
+    /* Footer */
+    footer {
+      background-color: var(--color-primary);
+      color: white;
+      text-align: center;
+      padding: 30px;
+      margin-top: 60px;
+    }
+    
+    .social-icons {
+      margin-bottom: 20px;
+    }
+    
+    .social-icons a {
+      color: white;
+      font-size: 1.5rem;
+      margin: 0 10px;
+      transition: color 0.3s;
+    }
+    
+    .social-icons a:hover {
+      color: var(--color-secondary);
+    }
+    
+    /* Media Queries */
+    @media screen and (max-width: 768px) {
+      .navbar a:not(:first-child) {display: none;}
+      .navbar a.icon {
+        display: block;
+      }
+      
+      .navbar.responsive {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      
+      .navbar.responsive .nav-links {
+        flex-direction: column;
+        width: 100%;
+      }
+      
+      .navbar.responsive a {
+        display: block;
+        text-align: left;
+        width: 100%;
+      }
+      
+      .about-content,
+      .contact-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+    
+    @media screen and (max-width: 480px) {
+      :root {
+        --card-height: 300px;
+      }
+      
+      .hero {
+        padding: 60px 20px;
+      }
+      
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      
+      .hero p {
+        font-size: 1rem;
+      }
+      
+      .cards-container {
+        gap: 30px;
+      }
+      
+      .card {
+        margin: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar Responsive -->
+  <nav class="navbar" id="myNavbar">
+    <div class="logo">AUTO <span>YA</span></div>
+    <div class="nav-links">
+      <a href="#" class="nav-link active" data-section="inicio">Inicio</a>
+      <a href="#" class="nav-link" data-section="productos">Productos</a>
+      <a href="#" class="nav-link" data-section="nosotros">Sobre Nosotros</a>
+      <a href="#" class="nav-link" data-section="contacto">Contacto</a>
+    </div>
+    <a href="javascript:void(0);" class="icon" onclick="toggleNavbar()">
+      <i class="fas fa-bars"></i>
+    </a>
+  </nav>
+
+  <!-- Sección de Inicio -->
+  <section id="inicio" class="section active">
+    <div class="hero">
+      <h1><i>VENTA DE CARROS</i></h1>
+     <p>Bienvenido a AUTO-YA, tu concesionario online especializado en la venta de carros. Contamos con una amplia selección de vehículos cuidadosamente elegidos para que disfrutes de la mejor combinación de diseño, calidad y rendimiento. Cada automóvil de nuestra colección ha sido seleccionado para garantizar seguridad, confort y tecnología, ofreciéndote la experiencia de conducción que mereces.</p>
+
+      <a href="#" class="btn" data-section="productos">Ver Productos</a>
+    
+</div>
+    </div>
+
+    <h2 class="section-title"></h2>
+    <div class="container">
+        
+       
+        <h3>En AUTO-YA estamos convencidos del poder de disfrutar cada viaje con seguridad y confianza.  
+Nuestro propósito es ofrecerte carros que combinen elegancia, innovación y desempeño, para que vivas experiencias únicas en cada recorrido, con la tranquilidad de contar con un vehículo que se adapta a tu estilo de vida.</h3>
+
+       
+      </div>
+
+  </section>
+
+  <!-- Sección de Productos -->
+  <section id="productos" class="section">
+    <h2 class="section-title">Nuestros Productos</h2>
+    <p style="text-align: center; max-width: 800px; margin: 0 auto 40px;">Descubre la auténtica esencia de conducir y sumérgete en el arte de disfrutar cada viaje con elegancia y seguridad.  
+Vive nuevas experiencias al volante, comparte momentos únicos y celebra la vida con la potencia y estilo de marcas reconocidas como Toyota, BMW y Chevrolet.<p>
+    
+  <div class="cards-container">
+    <div class="card">
+    <div class="wrapper">
+      <img src="./x4.jpg" class="cover-image" />
+    </div>
+    <img src="./120m.png" class="title" />
+    
+  </div>
+
+
+  <div class="card">
+    <div class="wrapper">
+      <img src="./X2.jfif" class="cover-image" />
+    </div>
+    <img src="./210m.png" class="title" />
+    
+  </div>
+ 
+  <div class="card">
+    <div class="wrapper">
+      <img src="./x3.jpg" class="cover-image" />
+    </div>
+    <img src="./180m.png" class="title" />
+    
+  </div>
+  </section>
+
+  <!-- Sección Sobre Nosotros -->
+  <section id="nosotros" class="section">
+    <h2 class="section-title">Sobre Nosotros</h2>
+    
+    <div class="about-content">
+      <div class="about-text">
+        <h3>Nuestra Historia</h3>
+       <p>En AUTO-YA encontrarás una plataforma online especializada en la venta de carros que buscan acompañar tus momentos más importantes en la carretera. Fundada con la visión de facilitar el acceso a vehículos de calidad, nacimos con el propósito de ofrecer alternativas confiables y modernas, manteniendo la elegancia, la innovación y la experiencia de conducir sin complicaciones.</p>
+
+<p>La pasión por el mundo automotriz nos impulsa a conformar un equipo comprometido en brindarte una experiencia única, donde cada vehículo cuenta con respaldo y garantía, convirtiéndose en la mejor opción para quienes desean seguridad, estilo y rendimiento en su vida diaria.</p>
+
+<p>Con marcas y modelos cuidadosamente seleccionados, nos enorgullece ofrecer carros que no solo cumplen con los más altos estándares de calidad, sino que también te invitan a disfrutar de viajes inolvidables, seguros y llenos de confianza.</p>
+
+
+      </div>
+      
+      <div class="about-image">
+        <div style="background: linear-gradient(45deg, #2c3e50, #3498db); height: 300px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem;">
+          <img src="./tiendavehiculos.webp" class="cover-image" />
+        </div>
+      </div>
+    </div>
+    
+    
+      
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección de Contacto -->
+  <section id="contacto" class="section">
+    <h2 class="section-title">Contacto</h2>
+    
+    <div class="contact-container">
+      <div class="contact-info">
+        <h3>Información de Contacto</h3>
+        <p><i class="fas fa-map-marker-alt"></i> Barrio Manzanares - Ciudad Samaniego - Nariño</p>
+        <p><i class="fas fa-phone"></i> +57 311 415 7565</p>
+        <p><i class="fas fa-envelope"></i> grupo5cloudserves@gmail.com</p>
+        <p><i class="fas fa-clock"></i> Lunes a Sábado 9:00 am a 6:00pm y Domingos de 10:00 am a 4:00 pm</p>
+        
+        <div style="margin-top: 30px;">
+          <h3>Síguenos en Redes Sociales</h3>
+          <div style="display: flex; gap: 15px; margin-top: 15px;">
+            <a href="#" style="color: white;"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" style="color: white;"><i class="fab fa-twitter"></i></a>
+            <a href="#" style="color: white;"><i class="fab fa-instagram"></i></a>
+            <a href="#" style="color: white;"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="contact-form">
+        <h3>Envíanos un Mensaje</h3>
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="name">Nombre Completo</label>
+            <input type="text" id="name" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="email">Correo Electrónico</label>
+            <input type="email" id="email" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="subject">Asunto</label>
+            <input type="text" id="subject" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="message">Mensaje</label>
+            <textarea id="message" required></textarea>
+          </div>
+          
+          <button type="submit" class="btn">Enviar Mensaje</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+    <p>&copy; 2025 AUTOS YA - CONTENIDO CON DERECHOS DE AUTOR</p>
+  </footer>
+
+  <script>
+    // Función para alternar la navbar en modo responsive
+    function toggleNavbar() {
+      var x = document.getElementById("myNavbar");
+      if (x.className === "navbar") {
+        x.className += " responsive";
+      } else {
+        x.className = "navbar";
+      }
+    }
+    
+    // Navegación entre secciones
+    document.addEventListener('DOMContentLoaded', function() {
+      const navLinks = document.querySelectorAll('.nav-link');
+      const sections = document.querySelectorAll('.section');
+      const buttons = document.querySelectorAll('.btn[data-section]');
+      
+      // Función para mostrar una sección específica
+      function showSection(sectionId) {
+        sections.forEach(section => {
+          section.classList.remove('active');
+        });
+        
+        document.getElementById(sectionId).classList.add('active');
+        
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('data-section') === sectionId) {
+            link.classList.add('active');
+          }
+        });
+      }
+      
+      // Agregar event listeners a los enlaces de navegación
+      navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const sectionId = this.getAttribute('data-section');
+          showSection(sectionId);
+          
+          // Cerrar menú responsive si está abierto
+          var navbar = document.getElementById("myNavbar");
+          if (navbar.className.includes("responsive")) {
+            navbar.className = "navbar";
+          }
+        });
+      });
+      
+      // Agregar event listeners a los botones
+      buttons.forEach(button => {
+        button.addEventListener('click', function(e) {
+          e.preventDefault();
+          const sectionId = this.getAttribute('data-section');
+          showSection(sectionId);
+        });
+      });
+      
+      // Formulario de contacto
+      const contactForm = document.getElementById('contactForm');
+      if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          alert('¡Gracias por tu mensaje! Te contactaremos pronto.');
+          contactForm.reset();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
